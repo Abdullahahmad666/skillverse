@@ -25,6 +25,9 @@ export function AppShell({
   const { signOut, profile } = useAuth();
   const navigate = useNavigate();
   const widthClass = wide ? "max-w-5xl lg:max-w-6xl" : "max-w-3xl lg:max-w-4xl";
+  // The top nav keeps a consistent (dashboard) width on every page so it never
+  // shrinks when a page's content is narrower.
+  const navWidth = "max-w-5xl lg:max-w-6xl";
   // Admins get an extra Admin tab in the mobile bottom bar too (desktop nav
   // adds it separately above).
   const mobileTabs = profile?.is_admin
@@ -58,7 +61,7 @@ export function AppShell({
         </div>
       )}
       <header className="sticky top-0 z-20 border-b border-mist/70 bg-paper/85 backdrop-blur">
-        <div className={`mx-auto flex h-14 items-center justify-between px-4 ${widthClass}`}>
+        <div className={`mx-auto flex h-14 items-center justify-between px-4 ${navWidth}`}>
           <NavLink to="/" className="flex items-center gap-2">
             <Logo />
             <span className="font-display text-lg font-bold tracking-tight">
