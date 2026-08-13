@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
@@ -191,9 +192,29 @@ export function Testimonials() {
         </div>
       )}
 
-      {/* Add-your-own form */}
+      {/* Add-your-own form — reading the wall is public, but posting requires
+          a signed-in account (anti-spam). */}
       <div className="mx-auto mt-10 max-w-5xl px-4">
         <Reveal>
+          {!user ? (
+            <div className="glass mx-auto max-w-2xl p-6 text-center sm:p-7">
+              <h3 className="font-display text-xl font-bold text-white">Share your experience</h3>
+              <p className="mt-1.5 text-sm text-white/60">
+                Sign in to post your review to the wall — it keeps reviews genuine.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <Link to="/signup" className="btn-primary !px-6 !py-2.5">
+                  Create free account
+                </Link>
+                <Link
+                  to="/login"
+                  className="rounded-xl border border-white/15 bg-white/5 px-6 py-2.5 font-medium text-white transition-all hover:border-jade/60 hover:text-jade"
+                >
+                  Sign in
+                </Link>
+              </div>
+            </div>
+          ) : (
           <form onSubmit={submit} aria-label="Share your experience" className="glass mx-auto max-w-2xl p-6 sm:p-7">
             <h3 className="font-display text-xl font-bold text-white">Share your experience</h3>
             <p className="mt-1 text-sm text-white/60">
@@ -257,7 +278,7 @@ export function Testimonials() {
             {!busy && (
               <p className="mt-2 text-center text-xs text-white/50">
                 {canSubmit
-                  ? "You can post up to 5 reviews per hour."
+                  ? "You can post one review per hour."
                   : `Add ${[
                       cleanName.length < 2 && "your name",
                       rating < 1 && "a rating",
@@ -268,6 +289,7 @@ export function Testimonials() {
               </p>
             )}
           </form>
+          )}
         </Reveal>
       </div>
     </section>

@@ -23,6 +23,9 @@ export function FeedbackWidget() {
   const panelRef = useRef<HTMLFormElement | null>(null);
 
   if (["/login", "/signup"].includes(location.pathname)) return null;
+  // Feedback requires an account so every submission is attributable — hide the
+  // widget entirely from logged-out visitors.
+  if (!user) return null;
 
   const close = () => {
     setOpen(false);

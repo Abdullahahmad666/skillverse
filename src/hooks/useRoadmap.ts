@@ -39,6 +39,7 @@ export function useRoadmap(): RoadmapData {
   const { user, profile } = useAuth();
   const { checkAfterAction } = useStreak();
   const skillId = profile?.current_skill_id ?? null;
+  const profileLoaded = profile !== null;
 
   const [skill, setSkill] = useState<Skill | null>(null);
   const [steps, setSteps] = useState<RoadmapStep[]>([]);
@@ -51,7 +52,18 @@ export function useRoadmap(): RoadmapData {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!user || !skillId) {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+    // Right after sign-in the profile loads in the background; until it arrives
+    // we can't know the current skill. Stay in the loading state instead of
+    // flashing an empty dashboard and then reloading once the skill appears.
+    if (!profileLoaded) {
+      setLoading(true);
+      return;
+    }
+    if (!skillId) {
       setLoading(false);
       return;
     }
@@ -117,7 +129,7 @@ export function useRoadmap(): RoadmapData {
     return () => {
       active = false;
     };
-  }, [user, skillId]);
+  }, [user, profileLoaded, skillId]);
 
   const progressByStep = useMemo(() => {
     const map: Record<string, UserProgress> = {};
