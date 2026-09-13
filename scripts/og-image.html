@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1200px; height:630px; overflow:hidden; }
+  body {
+    font-family:"Instrument Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(60rem 40rem at 80% -10%, rgba(47,192,141,0.16), transparent 60%),
+      radial-gradient(50rem 36rem at -10% 40%, rgba(124,92,255,0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 60% 110%, rgba(242,177,62,0.09), transparent 55%),
+      #050b09;
+    color:#e6f2ec;
+    position:relative;
+  }
+  /* starfield */
+  .stars { position:absolute; inset:0; }
+  .stars svg { width:100%; height:100%; }
+
+  .frame {
+    position:absolute; inset:0;
+    padding:64px 72px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+
+  /* header */
+  .brand { display:flex; align-items:center; gap:16px; }
+  .brand-mark { filter: drop-shadow(0 0 28px rgba(47,192,141,0.45)); }
+  .wordmark {
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-weight:800; font-size:34px; letter-spacing:-0.02em; color:#fff;
+  }
+  .eyebrow {
+    font-family:"JetBrains Mono", monospace;
+    font-size:13px; font-weight:600; letter-spacing:0.3em;
+    text-transform:uppercase; color:#2fc08d;
+  }
+
+  /* headline block */
+  .body-block { max-width:880px; }
+  h1 {
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-weight:800; font-size:74px; line-height:1.06; letter-spacing:-0.03em;
+    color:#fff;
+  }
+  .grad {
+    background:linear-gradient(90deg,#2fc08d 0%,#6ee0b2 38%,#f2b13e 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub {
+    margin-top:22px; font-size:25px; line-height:1.45; color:rgba(255,255,255,0.68);
+    max-width:760px;
+  }
+
+  /* footer chips */
+  .foot { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .chips { display:flex; gap:12px; }
+  .chip {
+    border:1px solid rgba(255,255,255,0.16);
+    background:rgba(255,255,255,0.055);
+    border-radius:999px;
+    padding:11px 20px;
+    font-size:18px; font-weight:500; color:rgba(255,255,255,0.9);
+  }
+  .note {
+    font-family:"JetBrains Mono", monospace;
+    font-size:15px; color:rgba(255,255,255,0.52); white-space:nowrap;
+  }
+  .rule {
+    height:4px; width:96px; border-radius:999px;
+    background:linear-gradient(90deg,#2fc08d,#f2b13e);
+    margin-bottom:26px;
+  }
+</style>
+</head>
+<body>
+  <div class="stars">
+    <svg viewBox="0 0 1200 630" preserveAspectRatio="none" id="sf"></svg>
+  </div>
+
+  <div class="frame">
+    <div class="brand">
+      <svg class="brand-mark" width="52" height="52" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="8" fill="#173B33"/>
+        <path d="M19.5 12C19.5 9.8 12 9.8 12 13.2C12 16.4 20 15.6 20 19C20 22.6 12 22.6 12 20"
+              stroke="#EDA419" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="22.5" cy="9.5" r="1.7" fill="#0E8A62"/>
+      </svg>
+      <span class="wordmark">SkillVerse</span>
+      <span style="width:1px;height:26px;background:rgba(255,255,255,0.16);margin:0 6px"></span>
+      <span class="eyebrow">Guided · Social · Free</span>
+    </div>
+
+    <div class="body-block">
+      <div class="rule"></div>
+      <h1>Learn any skill, with<br>people learning <span class="grad">beside&nbsp;you</span>.</h1>
+      <p class="sub">Curated roadmaps, real milestone projects, streaks that forgive — and a cohort that started the same month you did.</p>
+    </div>
+
+    <div class="foot">
+      <div class="chips">
+        <span class="chip">Web Development</span>
+        <span class="chip">Python</span>
+        <span class="chip">UX Design</span>
+      </div>
+      <span class="note">60+ vetted free resources · free forever</span>
+    </div>
+  </div>
+
+<script>
+  // Deterministic starfield so the render is reproducible.
+  var seed = 20260913;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  var out = "";
+  for (var i = 0; i < 190; i++) {
+    var x = rnd() * 1200, y = rnd() * 630, r = 0.5 + rnd() * 1.5, o = 0.12 + rnd() * 0.5;
+    var c = rnd() > 0.86 ? "#2fc08d" : (rnd() > 0.93 ? "#f2b13e" : "#ffffff");
+    out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="' + c + '" opacity="' + o.toFixed(2) + '"/>';
+  }
+  document.getElementById("sf").innerHTML = out;
+</script>
+</body>
+</html>
