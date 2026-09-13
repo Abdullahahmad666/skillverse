@@ -44,7 +44,7 @@
   .body-block { max-width:880px; }
   h1 {
     font-family:"Bricolage Grotesque", sans-serif;
-    font-weight:800; font-size:74px; line-height:1.06; letter-spacing:-0.03em;
+    font-weight:800; font-size:62px; line-height:1.07; letter-spacing:-0.03em;
     color:#fff;
   }
   .grad {
@@ -52,7 +52,7 @@
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
   .sub {
-    margin-top:22px; font-size:25px; line-height:1.45; color:rgba(255,255,255,0.68);
+    margin-top:18px; font-size:23px; line-height:1.45; color:rgba(255,255,255,0.68);
     max-width:760px;
   }
 
@@ -69,6 +69,20 @@
   .note {
     font-family:"JetBrains Mono", monospace;
     font-size:15px; color:rgba(255,255,255,0.52); white-space:nowrap;
+  }
+  /* Conversion row: a filled jade pill reading as a real button, plus the
+     risk-reversal line that sits under the hero CTA on the landing page. */
+  .cta-row { display:flex; align-items:center; gap:22px; margin-top:28px; }
+  .cta {
+    display:inline-flex; align-items:center; gap:12px;
+    background:linear-gradient(180deg,#2fc08d,#16a473);
+    color:#04120c; font-weight:600; font-size:23px;
+    padding:15px 28px; border-radius:14px;
+    box-shadow:0 0 40px rgba(47,192,141,0.34), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .cta-note {
+    font-family:"JetBrains Mono", monospace;
+    font-size:15px; color:rgba(255,255,255,0.55);
   }
   .rule {
     height:4px; width:96px; border-radius:999px;
@@ -99,6 +113,10 @@
       <div class="rule"></div>
       <h1>Learn any skill, with<br>people learning <span class="grad">beside&nbsp;you</span>.</h1>
       <p class="sub">Curated roadmaps, real milestone projects, streaks that forgive — and a cohort that started the same month you did.</p>
+      <div class="cta-row">
+        <span class="cta">Start free <span>→</span></span>
+        <span class="cta-note">No credit card · free forever</span>
+      </div>
     </div>
 
     <div class="foot">
@@ -107,7 +125,7 @@
         <span class="chip">Python</span>
         <span class="chip">UX Design</span>
       </div>
-      <span class="note">60+ vetted free resources · free forever</span>
+      <span class="note">skillverse-wu2i.vercel.app</span>
     </div>
   </div>
 
