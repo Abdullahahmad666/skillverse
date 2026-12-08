@@ -114,6 +114,17 @@ npm run build      # outputs dist/
   (Netlify: `/* /index.html 200` in `_redirects`; Vercel handles Vite SPAs automatically).
 - Add the deployed URL to Supabase **Authentication → URL Configuration**.
 
+### Keeping Supabase awake (free tier)
+
+Supabase pauses free projects after about a week of inactivity. On Vercel, a
+daily cron job (`vercel.json`) calls `api/keep-alive.js`, which makes one small
+database read. It reuses the `VITE_*` variables above, so there is nothing
+else to configure. To check it, open `/api/keep-alive` on the deployed site:
+`{"ok":true}` means the database answered.
+
+It can't wake a project that is **already paused**. Restore that from the
+Supabase dashboard first.
+
 ## How V2 numbers are computed
 
 **Cohorts.** On enrolling in a skill, the client calls the
